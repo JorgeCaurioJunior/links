@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JCaurio · E-books de Matemática</title>
+<meta name="description" content="E-books de Matemática do Prof. Me. Jorge Caurio Jr.: do 6º ano ao 3º ano do Ensino Médio, com exemplos resolvidos e exercícios com gabarito comentado.">
+<meta name="theme-color" content="#0C1C34">
+<link rel="icon" href="img/selo_noite.png">
+<style>
+  @font-face { font-family: "Montserrat"; src: url("fontes/Montserrat-Regular.otf"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Montserrat"; src: url("fontes/Montserrat-SemiBold.otf"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Montserrat"; src: url("fontes/Montserrat-Bold.otf"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "EB Garamond"; src: url("fontes/EBGaramond-Italic.otf"); font-style: italic; font-display: swap; }
+  @font-face { font-family: "EB Garamond"; src: url("fontes/EBGaramond-SemiBold.otf"); font-weight: 600; font-display: swap; }
+
+  :root {
+    --azul: #0C1C34; --azul-2: #13284a; --azul-3: #1b3560;
+    --dourado: #C8860A; --dourado-claro: #E0A93B;
+    --pergaminho: #F5F0E8; --suave: #A5ACB9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--azul); color: var(--pergaminho);
+    font-family: "Montserrat", system-ui, sans-serif; line-height: 1.5;
+    padding: 28px 16px 40px;
+  }
+  main { max-width: 560px; margin: 0 auto; }
+  a { color: inherit; }
+
+  /* cabeçalho */
+  header { text-align: center; margin-bottom: 30px; }
+  .foto { width: 104px; height: 104px; border-radius: 50%; border: 3px solid var(--dourado); object-fit: cover; }
+  h1 { font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: 1.75rem; margin-top: 10px; letter-spacing: .01em; }
+  .lema { font-family: "EB Garamond", Georgia, serif; font-style: italic; color: var(--dourado-claro); font-size: 1.15rem; }
+  .sobre { color: var(--suave); font-size: .9rem; margin-top: 6px; }
+
+  /* seções */
+  h2 {
+    font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--dourado-claro); text-align: center; margin: 34px 0 14px;
+  }
+  h2::after { content: ""; display: block; width: 56px; height: 3px; background: var(--dourado); margin: 8px auto 0; }
+
+  /* kits em destaque */
+  .kit {
+    display: block; background: var(--azul-2); border: 1px solid var(--dourado);
+    border-radius: 16px; overflow: hidden; text-decoration: none; margin-bottom: 16px;
+  }
+  .kit img { width: 100%; height: auto; display: block; aspect-ratio: 1; }
+  .kit .info { padding: 14px 16px 18px; }
+  .kit h3 { font-size: 1.05rem; font-weight: 700; }
+  .kit p { color: var(--suave); font-size: .9rem; margin-top: 4px; }
+
+  /* livros avulsos */
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .livro {
+    display: flex; flex-direction: column; background: var(--azul-2); border-radius: 14px;
+    overflow: hidden; text-decoration: none; border: 1px solid var(--azul-3);
+  }
+  .livro img { width: 100%; height: auto; display: block; aspect-ratio: 1; }
+  .livro .info { padding: 10px 12px 14px; display: flex; flex-direction: column; flex: 1; }
+  .livro h3 { font-size: .95rem; font-weight: 700; }
+  .livro p { color: var(--suave); font-size: .78rem; margin: 2px 0 10px; flex: 1; }
+
+  .preco { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .preco .de { color: var(--suave); text-decoration: line-through; font-size: .85rem; }
+  .preco .por { font-weight: 700; font-size: 1.25rem; color: var(--pergaminho); }
+  .botao {
+    display: block; text-align: center; background: var(--dourado); color: var(--azul);
+    font-weight: 700; border-radius: 999px; padding: 11px 14px; margin-top: 12px; font-size: .95rem;
+  }
+  .livro .botao { padding: 9px 10px; font-size: .85rem; margin-top: 0; }
+  .kit:hover .botao, .livro:hover .botao, .kit:focus-visible .botao, .livro:focus-visible .botao { background: var(--dourado-claro); }
+  .breve { opacity: .75; }
+  .breve .botao { background: transparent; color: var(--dourado-claro); border: 1px solid var(--dourado); }
+
+  /* outros links */
+  .link {
+    display: block; text-align: center; text-decoration: none; background: var(--azul-2);
+    border: 1px solid var(--azul-3); border-radius: 999px; padding: 13px 16px; margin-bottom: 10px; font-weight: 600;
+  }
+  .link span { display: block; color: var(--suave); font-weight: 400; font-size: .82rem; }
+  .link.destaque { background: var(--dourado); color: var(--azul); border-color: var(--dourado); }
+  .link.destaque span { color: var(--azul-2); }
+
+  .nota { color: var(--suave); font-size: .8rem; text-align: center; margin-top: 10px; }
+  footer { text-align: center; margin-top: 36px; color: var(--suave); font-size: .8rem; }
+  footer img { width: 84px; height: 84px; display: block; margin: 0 auto 8px; }
+  a:focus-visible { outline: 3px solid var(--dourado-claro); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <img class="foto" src="img/perfil.jpg" alt="Prof. Jorge Caurio Jr." width="104" height="104">
+    <h1>Prof. Me. Jorge Caurio Jr.</h1>
+    <p class="lema">Matemática que funciona na vida real</p>
+    <p class="sobre">E-books em PDF, do 6º ano ao 3º ano do Ensino Médio.<br>Teoria direta, exemplos resolvidos passo a passo e exercícios com gabarito comentado.</p>
+  </header>
+
+  <h2>Kits completos</h2>
+
+  <a class="kit" href="https://go.hotmart.com/D108727551O" rel="noopener">
+    <img src="img/kit_ef.jpg" alt="Capas dos e-books Elementos de Matemática do 6º ao 9º ano" width="560" height="560">
+    <div class="info">
+      <h3>Kit Anos Finais · 6º ao 9º ano</h3>
+      <p>Os 4 e-books num só kit: 36 capítulos, 146 exemplos resolvidos e 80 exercícios com gabarito comentado.</p>
+      <div class="preco"><span class="de">R$ 99,60</span><span class="por">R$ 67,00</span></div>
+      <span class="botao">Comprar o kit</span>
+    </div>
+  </a>
+
+  <a class="kit" href="https://go.hotmart.com/X108727708I" rel="noopener">
+    <img src="img/kit_em.jpg" alt="Capas dos e-books Elementos de Matemática do 1º ao 3º ano do Ensino Médio" width="560" height="560">
+    <div class="info">
+      <h3>Kit Ensino Médio · 1º ao 3º ano</h3>
+      <p>Os 3 e-books num só kit: 27 capítulos, 108 exemplos resolvidos e 60 exercícios com gabarito comentado.</p>
+      <div class="preco"><span class="de">R$ 74,70</span><span class="por">R$ 57,00</span></div>
+      <span class="botao">Comprar o kit</span>
+    </div>
+  </a>
+
+  <h2>Ensino Fundamental · Anos Finais</h2>
+  <div class="grade">
+    <a class="livro" href="https://go.hotmart.com/U108727095L" rel="noopener">
+      <img src="img/6ano.jpg" alt="Capa do e-book Elementos de Matemática, 6º ano" width="560" height="560">
+      <div class="info"><h3>6º ano</h3><p>9 capítulos · R$ 24,90</p><span class="botao">Comprar</span></div>
+    </a>
+    <a class="livro" href="https://go.hotmart.com/J108727290O" rel="noopener">
+      <img src="img/7ano.jpg" alt="Capa do e-book Elementos de Matemática, 7º ano" width="560" height="560">
+      <div class="info"><h3>7º ano</h3><p>9 capítulos · R$ 24,90</p><span class="botao">Comprar</span></div>
+    </a>
+    <a class="livro breve" href="https://go.hotmart.com/D108727551O" rel="noopener">
+      <img src="img/8ano.jpg" alt="Capa do e-book Elementos de Matemática, 8º ano" width="560" height="560">
+      <div class="info"><h3>8º ano</h3><p>Avulso em breve. Já vem no Kit Anos Finais.</p><span class="botao">Ver o kit</span></div>
+    </a>
+    <a class="livro" href="https://go.hotmart.com/I108727509X" rel="noopener">
+      <img src="img/9ano.jpg" alt="Capa do e-book Elementos de Matemática, 9º ano" width="560" height="560">
+      <div class="info"><h3>9º ano</h3><p>9 capítulos · R$ 24,90</p><span class="botao">Comprar</span></div>
+    </a>
+  </div>
+
+  <h2>Ensino Médio</h2>
+  <div class="grade">
+    <a class="livro" href="https://go.hotmart.com/T108727614O" rel="noopener">
+      <img src="img/1em.jpg" alt="Capa do e-book Elementos de Matemática, 1º ano do Ensino Médio" width="560" height="560">
+      <div class="info"><h3>1º ano EM</h3><p>9 capítulos · R$ 24,90</p><span class="botao">Comprar</span></div>
+    </a>
+    <a class="livro" href="https://go.hotmart.com/K108727645H" rel="noopener">
+      <img src="img/2em.jpg" alt="Capa do e-book Elementos de Matemática, 2º ano do Ensino Médio" width="560" height="560">
+      <div class="info"><h3>2º ano EM</h3><p>9 capítulos · R$ 24,90</p><span class="botao">Comprar</span></div>
+    </a>
+    <a class="livro" href="https://go.hotmart.com/X108727677O" rel="noopener">
+      <img src="img/3em.jpg" alt="Capa do e-book Elementos de Matemática, 3º ano do Ensino Médio" width="560" height="560">
+      <div class="info"><h3>3º ano EM</h3><p>9 capítulos · R$ 24,90</p><span class="botao">Comprar</span></div>
+    </a>
+  </div>
+  <p class="nota">Pagamento e entrega do PDF pela Hotmart.</p>
+
+  <h2>Aulas particulares</h2>
+  <a class="link destaque" href="https://wa.me/5553991529578?text=Ol%C3%A1%2C%20Prof.%20Jorge!%20Quero%20saber%20sobre%20as%20aulas%20particulares%20de%20Matem%C3%A1tica." rel="noopener">Marcar uma aula pelo WhatsApp<span>(53) 99152-9578 · presencial em Pelotas ou pelo Google Meet</span></a>
+
+  <h2>Me acompanhe</h2>
+  <a class="link" href="https://www.instagram.com/juniorcaurio/" rel="noopener">Instagram<span>@juniorcaurio</span></a>
+  <a class="link" href="https://www.youtube.com/@jorgeluizdemellocauriojuni5092" rel="noopener">YouTube<span>canal do Prof. Jorge Caurio</span></a>
+
+  <footer>
+    <img src="img/selo_noite.png" alt="Selo JCaurio" width="84" height="84">
+    JCaurio · Prof. Me. Jorge Luiz de Mello Caurio Junior
+  </footer>
+
+</main>
+</body>
+</html>
