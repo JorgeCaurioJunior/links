@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missão Férias · JCaurio</title>
+<meta name="description" content="Material de férias de Matemática feito para um aluno só, do 4º ao 9º ano: parte do que ele já sabe e do que ele gosta. Pode ter pontos e níveis e missões em inglês. Prof. Me. Jorge Caurio Jr.">
+<meta name="theme-color" content="#0C1C34">
+<meta property="og:title" content="Missão Férias · material de Matemática sob medida">
+<meta property="og:image" content="https://jorgecauriojunior.github.io/links/img/missao_ferias.jpg">
+<link rel="icon" href="../img/selo_noite.png">
+<style>
+  @font-face { font-family: "Montserrat"; src: url("../fontes/Montserrat-Regular.otf"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Montserrat"; src: url("../fontes/Montserrat-SemiBold.otf"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Montserrat"; src: url("../fontes/Montserrat-Bold.otf"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "EB Garamond"; src: url("../fontes/EBGaramond-Italic.otf"); font-style: italic; font-display: swap; }
+  @font-face { font-family: "EB Garamond"; src: url("../fontes/EBGaramond-SemiBold.otf"); font-weight: 600; font-display: swap; }
+  :root { --azul: #0C1C34; --azul-2: #13284a; --azul-3: #274775; --dourado: #C8860A; --dourado-claro: #E0A93B; --pergaminho: #F5F0E8; --suave: #B4BBC8; --erro: #FFB4A8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { background: var(--azul); color: var(--pergaminho); font-family: "Montserrat", system-ui, sans-serif; line-height: 1.55; padding: 22px 16px 44px; }
+  main { max-width: 600px; margin: 0 auto; }
+  a { color: var(--dourado-claro); }
+  .volta { font-size: .85rem; text-decoration: none; }
+  h1 { font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: 2.3rem; line-height: 1.1; margin-top: 18px; text-align: center; }
+  .lema { font-family: "EB Garamond", Georgia, serif; font-style: italic; color: var(--dourado-claro); font-size: 1.25rem; text-align: center; margin: 6px 0 18px; }
+  .capa { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--dourado); }
+  h2 { font-size: 1.15rem; margin: 34px 0 10px; color: var(--dourado-claro); }
+  p + p { margin-top: 10px; }
+  ol, ul { padding-left: 1.25em; } li { margin-bottom: 7px; } li::marker { color: var(--dourado-claro); font-weight: 700; }
+  .precos { display: grid; gap: 10px; margin-top: 12px; }
+  .preco { background: var(--azul-2); border: 1px solid var(--dourado); border-radius: 14px; padding: 12px 16px; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; }
+  .preco b { font-size: 1.15rem; } .preco strong { font-size: 1.5rem; grid-row: span 2; white-space: nowrap; } .preco span { font-size: .84rem; color: var(--suave); }
+  .nota { color: var(--suave); font-size: .86rem; margin-top: 10px; }
+  .botao { display: block; width: 100%; border: 0; cursor: pointer; font: inherit; text-align: center; text-decoration: none; background: var(--dourado); color: var(--azul); font-weight: 700; border-radius: 999px; padding: 14px 16px; margin-top: 14px; }
+  .botao.claro { background: transparent; color: var(--dourado-claro); border: 1px solid var(--dourado); }
+  form { margin-top: 12px; }
+  fieldset { border: 1px solid var(--azul-3); border-radius: 14px; padding: 6px 14px 16px; margin-bottom: 16px; min-width: 0; }
+  legend { font-weight: 700; padding: 0 6px; color: var(--dourado-claro); }
+  .campo { margin-top: 13px; }
+  .campo > label:not(.op), .dupla label, .campo > .rot { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 5px; }
+  .ajuda { display: block; font-weight: 400; color: var(--suave); font-size: .83rem; }
+  input[type=text], input[type=number], select, textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--azul); background: var(--pergaminho); border: 2px solid transparent; border-radius: 10px; padding: 10px 11px; }
+  textarea { min-height: 78px; resize: vertical; }
+  .op { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: .95rem; }
+  .op input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--dourado); flex: none; }
+  .dupla { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+  .privacidade { background: var(--azul-2); border-left: 4px solid var(--dourado); border-radius: 8px; padding: 12px 14px; font-size: .9rem; }
+  .invalido input, .invalido select, .invalido textarea { border-color: var(--erro); }
+  #aviso { min-height: 1.5em; margin-top: 10px; font-weight: 600; } #aviso.erro { color: var(--erro); }
+  :focus-visible { outline: 3px solid var(--dourado-claro); outline-offset: 2px; }
+  footer { text-align: center; margin-top: 38px; color: var(--suave); font-size: .8rem; } footer img { width: 84px; height: 84px; display: block; margin: 0 auto 8px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="volta" href="../">‹ Todos os materiais</a>
+  <h1>Missão Férias</h1>
+  <p class="lema">Matemática feita para um aluno só: o seu</p>
+  <img class="capa" src="../img/missao_ferias.jpg" alt="Três páginas de exemplo: uma missão com tema de construção, uma em inglês e uma com tema de espaço" width="1080" height="1080">
+
+  <h2>O que é</h2>
+  <p>Um material de férias de Matemática, do 4º ao 9º ano, que parte de duas coisas: o que o aluno <strong>já sabe</strong> e o que ele <strong>gosta</strong>. Quem gosta de espaço vira comandante. Quem gosta de construir vira engenheiro.</p>
+  <p>Comecei fazendo para os meus filhos. Agora preparo também para outras famílias.</p>
+  <a class="botao claro" href="amostra_missao_ferias.pdf">Ver páginas de exemplo (PDF)</a>
+
+  <h2>Como funciona</h2>
+  <ol>
+    <li>Você responde ao questionário desta página e combina o pagamento comigo pelo WhatsApp.</li>
+    <li>O aluno faz a <strong>Missão Zero</strong>, um teste de uns 30 minutos que não vale nota, e você me manda as fotos.</li>
+    <li>Em até 7 dias, você recebe as missões dos <strong>5 primeiros dias</strong> em PDF, prontas para imprimir.</li>
+    <li>Nos pacotes de 10 e de 20 dias, você me conta o que foi fácil e o que foi difícil, e eu ajusto as missões seguintes.</li>
+  </ol>
+
+  <h2>O que vem</h2>
+  <ul>
+    <li>Uma missão por dia de estudo: explicação curta, exercícios em três níveis e uma aplicação.</li>
+    <li>Gabarito explicado, separado, para o adulto que acompanha.</li>
+    <li>Se você quiser: pontos e níveis, como num jogo, e missões em inglês com apoio em português.</li>
+    <li>No pacote de 20 dias, também um e-book JCaurio em PDF: o do ano do aluno (6º ao 9º) ou <em>As quatro operações</em> (4º e 5º).</li>
+  </ul>
+
+  <h2>Preço de lançamento</h2>
+  <div class="precos">
+    <div class="preco"><b>5 dias</b><strong>R$ 29,90</strong><span>1 semana de estudo</span></div>
+    <div class="preco"><b>10 dias</b><strong>R$ 49,90</strong><span>2 semanas de estudo</span></div>
+    <div class="preco"><b>20 dias</b><strong>R$ 79,90</strong><span>4 semanas de estudo, com um e-book</span></div>
+  </div>
+  <p class="nota">Vale para as 5 primeiras famílias, porque preparo e reviso um material de cada vez. Se você desistir em até 7 dias depois da compra, devolvo o valor.</p>
+
+  <h2 id="questionario">Questionário</h2>
+  <p>Leva uns 5 minutos. Deve ser preenchido por um adulto; vale a pena responder junto com o aluno. Os campos com * são necessários.</p>
+
+  <form id="f" novalidate autocomplete="off">
+    <fieldset><legend>Quem é o aluno</legend>
+      <div class="campo"><label for="resp">Nome do adulto responsável *</label><input type="text" id="resp" data-r="Responsável" maxlength="80" required></div>
+      <div class="campo"><label for="nome">Nome completo do aluno *</label><input type="text" id="nome" data-r="Aluno" maxlength="80" required></div>
+      <div class="campo"><label for="apelido">Como ele(a) quer ser chamado(a) no material? *</label><input type="text" id="apelido" data-r="Nome no material" maxlength="30" required></div>
+      <div class="campo dupla">
+        <div><label for="idade">Idade *</label><input type="number" id="idade" data-r="Idade" min="7" max="99" inputmode="numeric" required></div>
+        <div><label for="ano">Ano escolar em 2026 *</label><select id="ano" data-r="Ano em 2026" required><option value="">Escolha</option><option>4º ano</option><option>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option><option>Outro (vamos conversar)</option></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>O que precisa estudar</legend>
+      <div class="campo" role="radiogroup" aria-labelledby="r-foco" data-r="Foco" data-obrig><span class="rot" id="r-foco">Foco principal *</span>
+        <label class="op"><input type="radio" name="foco" value="Reforçar a base">Reforçar a base (operações, tabuada, frações)</label>
+        <label class="op"><input type="radio" name="foco" value="Revisar o ano que terminou">Revisar o ano que terminou</label>
+        <label class="op"><input type="radio" name="foco" value="Adiantar o próximo ano">Adiantar o próximo ano</label>
+      </div>
+      <div class="campo"><label for="trava">Em que conteúdos ele(a) trava?</label><input type="text" id="trava" data-r="Trava em" maxlength="200" placeholder="Ex.: divisão, frações, problemas com texto"></div>
+      <div class="campo"><label for="bem">E o que faz bem?</label><input type="text" id="bem" data-r="Faz bem" maxlength="200"></div>
+    </fieldset>
+
+    <fieldset><legend>Do que ele(a) gosta</legend>
+      <div class="campo"><label for="gosta">Assuntos, brincadeiras, esportes, jogos, livros *<span class="ajuda">Quanto mais específico, melhor: em vez de "animais", "tubarões".</span></label><textarea id="gosta" data-r="Gosta de" maxlength="400" required></textarea></div>
+      <div class="campo"><label for="papel">Que papel ele(a) gostaria de ter nas missões?</label><input type="text" id="papel" data-r="Papel" maxlength="80" placeholder="Ex.: detetive, chef, cientista, capitã"></div>
+      <div class="campo"><label for="naogosta">Alguma coisa que é melhor evitar?</label><input type="text" id="naogosta" data-r="Evitar" maxlength="200"></div>
+      <p class="nota">O tema entra nas histórias e nos problemas. Não uso personagens nem marcas de desenhos, filmes ou jogos.</p>
+    </fieldset>
+
+    <fieldset><legend>Como deve ser o material</legend>
+      <div class="campo" role="radiogroup" aria-labelledby="r-jogo" data-r="Pontos e níveis" data-obrig><span class="rot" id="r-jogo">Com pontos e níveis, como num jogo? *</span>
+        <label class="op"><input type="radio" name="jogo" value="Sim">Sim</label>
+        <label class="op"><input type="radio" name="jogo" value="Não">Não, prefiro simples</label>
+      </div>
+      <div class="campo" role="radiogroup" aria-labelledby="r-ing" data-r="Idioma" data-obrig><span class="rot" id="r-ing">Em que idioma? *</span>
+        <label class="op"><input type="radio" name="idioma" value="Só português">Só em português</label>
+        <label class="op"><input type="radio" name="idioma" value="Algumas missões em inglês, com tradução">Algumas missões em inglês, com tradução ao lado</label>
+        <label class="op"><input type="radio" name="idioma" value="Metade em inglês, pouca tradução">Metade em inglês, com pouca tradução</label>
+      </div>
+      <div class="campo" role="group" aria-labelledby="r-apr" data-r="Aprende melhor com"><span class="rot" id="r-apr">Ele(a) aprende melhor com</span>
+        <label class="op"><input type="checkbox" value="figuras">Figuras e desenhos</label>
+        <label class="op"><input type="checkbox" value="textos curtos">Textos curtos e diretos</label>
+        <label class="op"><input type="checkbox" value="histórias">Histórias</label>
+        <label class="op"><input type="checkbox" value="desafios">Desafios e enigmas</label>
+        <label class="op"><input type="checkbox" value="mão na massa">Mão na massa (montar, medir, cozinhar)</label>
+      </div>
+      <div class="campo"><label for="ajuste">Algum ajuste ajuda?<span class="ajuda">Ex.: letra maior, menos questões por página, mais espaço. Não precisa informar diagnóstico.</span></label><input type="text" id="ajuste" data-r="Ajustes" maxlength="200"></div>
+      <div class="campo"><label for="tempo">Tempo de estudo por dia *</label><select id="tempo" data-r="Tempo por dia" required><option value="">Escolha</option><option>30 minutos</option><option>45 minutos</option><option>1 hora</option><option>1 hora e meia</option></select></div>
+      <div class="campo" role="radiogroup" aria-labelledby="r-tela" data-r="Celular ou computador"><span class="rot" id="r-tela">Pode usar celular ou computador em algumas atividades?</span>
+        <label class="op"><input type="radio" name="tela" value="Sim">Sim</label>
+        <label class="op"><input type="radio" name="tela" value="Só papel">Não, só papel</label>
+      </div>
+      <div class="campo" role="radiogroup" aria-labelledby="r-fe" data-r="Elementos da fé cristã"><span class="rot" id="r-fe">Quer elementos da fé cristã no material?<span class="ajuda">Opcional. Pode deixar em branco.</span></span>
+        <label class="op"><input type="radio" name="fe" value="Sim">Sim</label>
+        <label class="op"><input type="radio" name="fe" value="Não">Não</label>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Pedido</legend>
+      <div class="campo" role="radiogroup" aria-labelledby="r-pac" data-r="Pacote" data-obrig><span class="rot" id="r-pac">Quantos dias de material? *</span>
+        <label class="op"><input type="radio" name="pacote" value="5 dias (R$ 29,90)">5 dias · R$ 29,90</label>
+        <label class="op"><input type="radio" name="pacote" value="10 dias (R$ 49,90)">10 dias · R$ 49,90</label>
+        <label class="op"><input type="radio" name="pacote" value="20 dias (R$ 79,90)">20 dias · R$ 79,90</label>
+      </div>
+      <div class="campo"><label for="inicio">Quando gostaria de começar?</label><input type="text" id="inicio" data-r="Começar em" maxlength="60" placeholder="Ex.: na primeira semana de janeiro"></div>
+      <div class="campo"><label for="obs">Algo mais que eu deva saber?</label><textarea id="obs" data-r="Observações" maxlength="400"></textarea></div>
+    </fieldset>
+
+    <div class="privacidade">
+      <p><strong>Sobre os dados do aluno.</strong> Este site não guarda as respostas: elas vão direto para o meu WhatsApp. Uso só para preparar e entregar este material, não repasso para divulgação e apago em até 30 dias depois da última entrega, ou antes, se você pedir.</p>
+      <p>Preparo o material com apoio de ferramentas de inteligência artificial e reviso cada página. Nelas entram o nome escolhido para o material, o ano, as preferências e o resultado da Missão Zero, nunca o nome completo.</p>
+    </div>
+    <div class="campo" id="c-ok"><label class="op"><input type="checkbox" id="ok"><span>Sou o pai, a mãe ou o responsável legal pelo aluno (ou o próprio aluno, maior de idade) e <strong>autorizo o uso destes dados</strong> para preparar o material, como explicado acima. *</span></label></div>
+
+    <button class="botao" type="submit">Enviar pelo WhatsApp</button>
+    <button class="botao claro" type="button" id="copiar">Copiar as respostas para colar no Instagram</button>
+    <p id="aviso" role="status" aria-live="polite"></p>
+  </form>
+
+  <footer>
+    <img src="../img/selo_noite.png" alt="Selo JCaurio" width="84" height="84">
+    JCaurio · Prof. Me. Jorge Luiz de Mello Caurio Junior<br>(53) 99152-9578 · <a href="https://www.instagram.com/juniorcaurio/" rel="noopener">@juniorcaurio</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var f = document.getElementById('f'), aviso = document.getElementById('aviso');
+  function dizer(t, erro) { aviso.textContent = t; aviso.className = erro ? 'erro' : ''; }
+
+  // Monta o texto na ordem da página; devolve null se faltar algo.
+  function montar() {
+    var linhas = ['*Missão Férias · questionário*'], falta = null;
+    f.querySelectorAll('.invalido').forEach(function (e) { e.classList.remove('invalido'); });
+    f.querySelectorAll('[data-r]').forEach(function (c) {
+      var valor, vazio;
+      if (c.matches('input,select,textarea')) {
+        valor = c.value.trim().replace(/\s+/g, ' ');
+        vazio = c.required && (!valor || !c.checkValidity());
+      } else {
+        valor = Array.prototype.map.call(c.querySelectorAll('input:checked'), function (i) { return i.value; }).join(', ');
+        vazio = c.hasAttribute('data-obrig') && !valor;
+      }
+      if (vazio) { (c.parentElement.closest('.campo') && c.matches('input,select,textarea') ? c.parentElement : c).classList.add('invalido'); falta = falta || c; }
+      if (valor) linhas.push('*' + c.getAttribute('data-r') + ':* ' + valor);
+    });
+    var ok = document.getElementById('ok');
+    if (!falta && !ok.checked) { falta = ok; }
+    if (falta) {
+      dizer(falta === ok ? 'Falta marcar a autorização do responsável.' : 'Falta responder: ' + falta.getAttribute('data-r') + '.', true);
+      var alvo = falta.matches('input,select,textarea') ? falta : falta.querySelector('input');
+      alvo.focus({ preventScroll: true }); alvo.scrollIntoView({ block: 'center' });
+      return null;
+    }
+    linhas.push('*Autorização do responsável para usar estes dados:* sim, em ' + new Date().toLocaleDateString('pt-BR'));
+    return linhas.join('\n');
+  }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = montar(); if (!t) return;
+    dizer('Abrindo o WhatsApp. Confira a mensagem e toque em enviar.');
+    window.location.href = 'https://wa.me/5553991529578?text=' + encodeURIComponent(t);
+  });
+  document.getElementById('copiar').addEventListener('click', function () {
+    var t = montar(); if (!t) return;
+    t = t.replace(/\*/g, '');
+    navigator.clipboard.writeText(t).then(function () { dizer('Copiado. Agora cole na conversa com @juniorcaurio no Instagram.'); },
+      function () { dizer('Não consegui copiar neste navegador. Use o botão do WhatsApp.', true); });
+  });
+})();
+</script>
+</body>
+</html>
