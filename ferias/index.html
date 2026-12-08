@@ -66,7 +66,7 @@
 
   <h2>Como funciona</h2>
   <ol>
-    <li>Você responde ao questionário desta página e combina o pagamento comigo pelo WhatsApp.</li>
+    <li>Você responde ao questionário desta página e me envia por e-mail. Eu respondo no contato que você deixar e combinamos o pagamento.</li>
     <li>O aluno faz a <strong>Missão Zero</strong>, um teste de uns 30 minutos que não vale nota, e você me manda as fotos. Do 1º ao 3º ano, o teste é mais curto e um adulto pode ler as perguntas em voz alta.</li>
     <li>Em até 7 dias, você recebe as missões dos <strong>5 primeiros dias</strong> em PDF, prontas para imprimir.</li>
     <li>Nos pacotes de 10 e de 20 dias, você me conta o que foi fácil e o que foi difícil, e eu ajusto as missões seguintes.</li>
@@ -94,6 +94,7 @@
   <form id="f" novalidate autocomplete="off">
     <fieldset><legend>Quem é o aluno</legend>
       <div class="campo"><label for="resp">Nome do adulto responsável *</label><input type="text" id="resp" data-r="Responsável" maxlength="80" required></div>
+      <div class="campo"><label for="contato">Por onde eu respondo a você? *<span class="ajuda">WhatsApp com DDD, e-mail ou @ do Instagram.</span></label><input type="text" id="contato" data-r="Contato" maxlength="100" required></div>
       <div class="campo"><label for="nome">Nome completo do aluno *</label><input type="text" id="nome" data-r="Aluno" maxlength="80" required></div>
       <div class="campo"><label for="apelido">Como ele(a) quer ser chamado(a) no material? *</label><input type="text" id="apelido" data-r="Nome no material" maxlength="30" required></div>
       <div class="campo dupla">
@@ -159,13 +160,13 @@
     </fieldset>
 
     <div class="privacidade">
-      <p><strong>Sobre os dados do aluno.</strong> Este site não guarda as respostas: elas vão direto para o meu WhatsApp. Uso só para preparar e entregar este material, não repasso para divulgação e apago em até 30 dias depois da última entrega, ou antes, se você pedir.</p>
+      <p><strong>Sobre os dados do aluno.</strong> Este site não guarda as respostas: elas vão do seu e-mail direto para o meu. Uso só para preparar e entregar este material, não repasso para divulgação e apago em até 30 dias depois da última entrega, ou antes, se você pedir.</p>
       <p>Preparo o material com apoio de ferramentas de inteligência artificial e reviso cada página. Nelas entram o nome escolhido para o material, o ano, as preferências e o resultado da Missão Zero, nunca o nome completo.</p>
     </div>
     <div class="campo" id="c-ok"><label class="op"><input type="checkbox" id="ok"><span>Sou o pai, a mãe ou o responsável legal pelo aluno (ou o próprio aluno, maior de idade) e <strong>autorizo o uso destes dados</strong> para preparar o material, como explicado acima. *</span></label></div>
 
-    <button class="botao" type="submit">Enviar pelo WhatsApp</button>
-    <button class="botao claro" type="button" id="copiar">Copiar as respostas para colar no Instagram</button>
+    <button class="botao" type="submit">Enviar por e-mail</button>
+    <button class="botao claro" type="button" id="copiar">O e-mail não abriu? Copiar as respostas</button>
     <p id="aviso" role="status" aria-live="polite"></p>
   </form>
 
@@ -181,7 +182,7 @@
 
   // Monta o texto na ordem da página; devolve null se faltar algo.
   function montar() {
-    var linhas = ['*Missão Férias · questionário*'], falta = null;
+    var linhas = ['Missão Férias · questionário', ''], falta = null;
     f.querySelectorAll('.invalido').forEach(function (e) { e.classList.remove('invalido'); });
     f.querySelectorAll('[data-r]').forEach(function (c) {
       var valor, vazio;
@@ -193,7 +194,7 @@
         vazio = c.hasAttribute('data-obrig') && !valor;
       }
       if (vazio) { (c.parentElement.closest('.campo') && c.matches('input,select,textarea') ? c.parentElement : c).classList.add('invalido'); falta = falta || c; }
-      if (valor) linhas.push('*' + c.getAttribute('data-r') + ':* ' + valor);
+      if (valor) linhas.push(c.getAttribute('data-r') + ': ' + valor);
     });
     var ok = document.getElementById('ok');
     if (!falta && !ok.checked) { falta = ok; }
@@ -203,21 +204,24 @@
       alvo.focus({ preventScroll: true }); alvo.scrollIntoView({ block: 'center' });
       return null;
     }
-    linhas.push('*Autorização do responsável para usar estes dados:* sim, em ' + new Date().toLocaleDateString('pt-BR'));
+    linhas.push('Autorização do responsável para usar estes dados: sim, em ' + new Date().toLocaleDateString('pt-BR'));
     return linhas.join('\n');
   }
 
+  // O endereço é montado aqui para não ficar escrito na página à vista dos robôs de spam.
+  var email = ['juniorcaurio', 'gmail.com'].join('@');
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var t = montar(); if (!t) return;
-    dizer('Abrindo o WhatsApp. Confira a mensagem e toque em enviar.');
-    window.location.href = 'https://wa.me/5553991529578?text=' + encodeURIComponent(t);
+    dizer('Abrindo o seu e-mail com as respostas prontas. Falta tocar em enviar lá. Se nada abrir, use o botão de copiar e mande para ' + email + ' ou no direct de @juniorcaurio.');
+    var assunto = 'Missão Férias · questionário de ' + document.getElementById('resp').value.trim().replace(/\s+/g, ' ');
+    window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(t.replace(/\n/g, '\r\n'));
   });
   document.getElementById('copiar').addEventListener('click', function () {
     var t = montar(); if (!t) return;
-    t = t.replace(/\*/g, '');
-    navigator.clipboard.writeText(t).then(function () { dizer('Copiado. Agora cole na conversa com @juniorcaurio no Instagram.'); },
-      function () { dizer('Não consegui copiar neste navegador. Use o botão do WhatsApp.', true); });
+    function falhou() { dizer('Não consegui copiar neste navegador. Escreva para ' + email + ' ou chame @juniorcaurio no Instagram.', true); }
+    if (!navigator.clipboard) { falhou(); return; }
+    navigator.clipboard.writeText(t).then(function () { dizer('Copiado. Agora cole em um e-mail para ' + email + ' ou no direct de @juniorcaurio.'); }, falhou);
   });
 })();
 </script>
