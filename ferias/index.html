@@ -40,7 +40,7 @@
   .campo { margin-top: 13px; }
   .campo > label:not(.op), .dupla label, .campo > .rot { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 5px; }
   .ajuda { display: block; font-weight: 400; color: var(--suave); font-size: .83rem; }
-  input[type=text], input[type=number], select, textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--azul); background: var(--pergaminho); border: 2px solid transparent; border-radius: 10px; padding: 10px 11px; }
+  input[type=text], input[type=email], input[type=number], select, textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--azul); background: var(--pergaminho); border: 2px solid transparent; border-radius: 10px; padding: 10px 11px; }
   textarea { min-height: 78px; resize: vertical; }
   .op { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: .95rem; }
   .op input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--dourado); flex: none; }
@@ -48,6 +48,8 @@
   .privacidade { background: var(--azul-2); border-left: 4px solid var(--dourado); border-radius: 8px; padding: 12px 14px; font-size: .9rem; }
   .invalido input, .invalido select, .invalido textarea { border-color: var(--erro); }
   #aviso { min-height: 1.5em; margin-top: 10px; font-weight: 600; } #aviso.erro { color: var(--erro); }
+  [hidden] { display: none !important; }
+  .botao:disabled { opacity: .65; cursor: default; } .robo { position: absolute; left: -9999px; }
   :focus-visible { outline: 3px solid var(--dourado-claro); outline-offset: 2px; }
   footer { text-align: center; margin-top: 38px; color: var(--suave); font-size: .8rem; } footer img { width: 84px; height: 84px; display: block; margin: 0 auto 8px; }
 </style>
@@ -66,7 +68,7 @@
 
   <h2>Como funciona</h2>
   <ol>
-    <li>Você responde ao questionário desta página e me envia por e-mail. Eu respondo no contato que você deixar e combinamos o pagamento.</li>
+    <li>Você responde ao questionário desta página. Ele chega no meu e-mail, eu respondo no contato que você deixar e combinamos o pagamento.</li>
     <li>O aluno faz a <strong>Missão Zero</strong>, um teste de uns 30 minutos que não vale nota, e você me manda as fotos. Do 1º ao 3º ano, o teste é mais curto e um adulto pode ler as perguntas em voz alta.</li>
     <li>Em até 7 dias, você recebe as missões dos <strong>5 primeiros dias</strong> em PDF, prontas para imprimir.</li>
     <li>Nos pacotes de 10 e de 20 dias, você me conta o que foi fácil e o que foi difícil, e eu ajusto as missões seguintes.</li>
@@ -94,7 +96,8 @@
   <form id="f" novalidate autocomplete="off">
     <fieldset><legend>Quem é o aluno</legend>
       <div class="campo"><label for="resp">Nome do adulto responsável *</label><input type="text" id="resp" data-r="Responsável" maxlength="80" required></div>
-      <div class="campo"><label for="contato">Por onde eu respondo a você? *<span class="ajuda">WhatsApp com DDD, e-mail ou @ do Instagram.</span></label><input type="text" id="contato" data-r="Contato" maxlength="100" required></div>
+      <div class="campo"><label for="email">Seu e-mail *</label><input type="email" id="email" data-r="E-mail" maxlength="100" autocapitalize="none" autocomplete="email" placeholder="nome@exemplo.com" required></div>
+      <div class="campo"><label for="contato">Seu WhatsApp ou Instagram *<span class="ajuda">WhatsApp com DDD ou o seu @. Assim tenho mais um jeito de falar com você.</span></label><input type="text" id="contato" data-r="WhatsApp ou Instagram" maxlength="100" required></div>
       <div class="campo"><label for="nome">Nome completo do aluno *</label><input type="text" id="nome" data-r="Aluno" maxlength="80" required></div>
       <div class="campo"><label for="apelido">Como ele(a) quer ser chamado(a) no material? *</label><input type="text" id="apelido" data-r="Nome no material" maxlength="30" required></div>
       <div class="campo dupla">
@@ -160,13 +163,14 @@
     </fieldset>
 
     <div class="privacidade">
-      <p><strong>Sobre os dados do aluno.</strong> Este site não guarda as respostas: elas vão do seu e-mail direto para o meu. Uso só para preparar e entregar este material, não repasso para divulgação e apago em até 30 dias depois da última entrega, ou antes, se você pedir.</p>
+      <p><strong>Sobre os dados do aluno.</strong> Este site não guarda as respostas: elas passam pela minha conta Google e chegam ao meu e-mail. Uso só para preparar e entregar este material, não repasso para divulgação e apago em até 30 dias depois da última entrega, ou antes, se você pedir.</p>
       <p>Preparo o material com apoio de ferramentas de inteligência artificial e reviso cada página. Nelas entram o nome escolhido para o material, o ano, as preferências e o resultado da Missão Zero, nunca o nome completo.</p>
     </div>
     <div class="campo" id="c-ok"><label class="op"><input type="checkbox" id="ok"><span>Sou o pai, a mãe ou o responsável legal pelo aluno (ou o próprio aluno, maior de idade) e <strong>autorizo o uso destes dados</strong> para preparar o material, como explicado acima. *</span></label></div>
 
-    <button class="botao" type="submit">Enviar por e-mail</button>
-    <button class="botao claro" type="button" id="copiar">O e-mail não abriu? Copiar as respostas</button>
+    <div class="robo" aria-hidden="true"><label>Não preencha<input type="text" id="site" tabindex="-1" autocomplete="off"></label></div>
+    <button class="botao" type="submit" id="enviar">Enviar o questionário</button>
+    <button class="botao claro" type="button" id="copiar" hidden>Copiar as respostas</button>
     <p id="aviso" role="status" aria-live="polite"></p>
   </form>
 
@@ -199,7 +203,7 @@
     var ok = document.getElementById('ok');
     if (!falta && !ok.checked) { falta = ok; }
     if (falta) {
-      dizer(falta === ok ? 'Falta marcar a autorização do responsável.' : 'Falta responder: ' + falta.getAttribute('data-r') + '.', true);
+      dizer(falta === ok ? 'Falta marcar a autorização do responsável.' : falta.id === 'email' && falta.value.trim() ? 'Confira o e-mail: parece que falta alguma parte.' : 'Falta responder: ' + falta.getAttribute('data-r') + '.', true);
       var alvo = falta.matches('input,select,textarea') ? falta : falta.querySelector('input');
       alvo.focus({ preventScroll: true }); alvo.scrollIntoView({ block: 'center' });
       return null;
@@ -208,20 +212,35 @@
     return linhas.join('\n');
   }
 
-  // O endereço é montado aqui para não ficar escrito na página à vista dos robôs de spam.
-  var email = ['juniorcaurio', 'gmail.com'].join('@');
+  // Endereço do programa que recebe o questionário na conta Google (formulario_google/Codigo.gs).
+  var ENVIO = 'https://script.google.com/macros/s/AKfycbyyhS3HIDR1aggX9NeTiBXGiA82MWsozFR-uilCmBi9dBGIxsIb9C8TzU--ahAyAfbz/exec';
+  var enviar = document.getElementById('enviar'), copiar = document.getElementById('copiar');
+  function valor(id) { return document.getElementById(id).value.trim(); }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (enviar.disabled) return;
     var t = montar(); if (!t) return;
-    dizer('Abrindo o seu e-mail com as respostas prontas. Falta tocar em enviar lá. Se nada abrir, use o botão de copiar e mande para ' + email + ' ou no direct de @juniorcaurio.');
-    var assunto = 'Missão Férias · questionário de ' + document.getElementById('resp').value.trim().replace(/\s+/g, ' ');
-    window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(t.replace(/\n/g, '\r\n'));
+    enviar.disabled = true; enviar.textContent = 'Enviando...'; dizer('Enviando. Leva alguns segundos.');
+    var corte = new AbortController(), relogio = setTimeout(function () { corte.abort(); }, 30000);
+    // Sem cabeçalho próprio: assim o navegador manda direto, sem a consulta prévia que o Google não responde.
+    fetch(ENVIO, { method: 'POST', signal: corte.signal, body: JSON.stringify({ texto: t, email: valor('email'), resp: valor('resp'), site: valor('site') }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.motivo);
+        enviar.textContent = 'Enviado'; copiar.hidden = true;
+        dizer('Pronto! Suas respostas chegaram. Eu respondo no e-mail ou no contato que você deixou.');
+      })
+      .catch(function () {
+        enviar.disabled = false; enviar.textContent = 'Tentar de novo'; copiar.hidden = false;
+        dizer('Não consegui confirmar o envio. Suas respostas continuam aqui: tente de novo ou copie e me mande no direct de @juniorcaurio.', true);
+      })
+      .then(function () { clearTimeout(relogio); aviso.scrollIntoView({ block: 'center' }); });
   });
-  document.getElementById('copiar').addEventListener('click', function () {
+  copiar.addEventListener('click', function () {
     var t = montar(); if (!t) return;
-    function falhou() { dizer('Não consegui copiar neste navegador. Escreva para ' + email + ' ou chame @juniorcaurio no Instagram.', true); }
+    function falhou() { dizer('Não consegui copiar neste navegador. Me chame no direct de @juniorcaurio.', true); }
     if (!navigator.clipboard) { falhou(); return; }
-    navigator.clipboard.writeText(t).then(function () { dizer('Copiado. Agora cole em um e-mail para ' + email + ' ou no direct de @juniorcaurio.'); }, falhou);
+    navigator.clipboard.writeText(t).then(function () { dizer('Copiado. Agora cole no direct de @juniorcaurio.'); }, falhou);
   });
 })();
 </script>
