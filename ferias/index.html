@@ -38,15 +38,26 @@
   fieldset { border: 1px solid var(--azul-3); border-radius: 14px; padding: 6px 14px 16px; margin-bottom: 16px; min-width: 0; }
   legend { font-weight: 700; padding: 0 6px; color: var(--dourado-claro); }
   .campo { margin-top: 13px; }
-  .campo > label:not(.op), .dupla label, .campo > .rot { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 5px; }
+  .campo > label:not(.op), .campo > .rot { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 5px; }
   .ajuda { display: block; font-weight: 400; color: var(--suave); font-size: .83rem; }
-  input[type=text], input[type=email], input[type=number], select, textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--azul); background: var(--pergaminho); border: 2px solid transparent; border-radius: 10px; padding: 10px 11px; }
+  input[type=text], input[type=email], select, textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--azul); background: var(--pergaminho); border: 2px solid transparent; border-radius: 10px; padding: 10px 11px; }
   textarea { min-height: 78px; resize: vertical; }
   .op { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: .95rem; }
   .op input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--dourado); flex: none; }
-  .dupla { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+  .marcas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; } .marcas.fixas { display: grid; gap: 6px; } .tres { grid-template-columns: repeat(3, 1fr); } .quatro { grid-template-columns: repeat(4, 1fr); }
+  .m { position: relative; display: block; cursor: pointer; } .m input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+  .m span { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 42px; text-align: center; line-height: 1.3; white-space: pre-line; font-size: .88rem; border: 1px solid #5b7aa6; border-radius: 10px; padding: 6px 11px; }
+  .fixas .m span { padding: 7px 3px; font-size: .84rem; }
+  .m input:checked + span { background: var(--dourado-claro); border-color: var(--dourado-claro); color: var(--azul); font-weight: 600; }
+  .m input:focus-visible + span { outline: 3px solid var(--pergaminho); outline-offset: 2px; }
+  .conteudo { padding: 7px 0 8px; border-top: 1px solid var(--azul-3); } .conteudo b { display: block; font-size: .93rem; font-weight: 600; line-height: 1.3; margin-bottom: 5px; }
+  .conteudo .m span { min-height: 38px; font-size: .8rem; } .m .d:checked + span { background: #FFB4A8; border-color: #FFB4A8; } .m .n:checked + span { background: #D5DAE3; border-color: #D5DAE3; } .m .f:checked + span { background: #A6DDB0; border-color: #A6DDB0; }
+  .etapa { font-size: .84rem; color: var(--suave); } .barra { height: 6px; border-radius: 3px; background: var(--azul-3); margin: 5px 0 14px; } .barra i { display: block; height: 100%; width: 25%; border-radius: 3px; background: var(--dourado-claro); transition: width .25s; }
+  #passos { scroll-margin-top: 14px; } .passo:focus { outline: none; } textarea.curta { min-height: 52px; }
+  .passo .privacidade { margin-top: 18px; } #voltar { border: 0; padding: 8px; margin-top: 6px; }
+  .espera { border: 1px dashed #5b7aa6; border-radius: 10px; padding: 14px; text-align: center; color: var(--suave); font-size: .9rem; }
   .privacidade { background: var(--azul-2); border-left: 4px solid var(--dourado); border-radius: 8px; padding: 12px 14px; font-size: .9rem; }
-  .invalido input, .invalido select, .invalido textarea { border-color: var(--erro); }
+  .invalido input, .invalido select, .invalido textarea, .invalido .m span { border-color: var(--erro); } .invalido > .rot { color: var(--erro); }
   #aviso { min-height: 1.5em; margin-top: 10px; font-weight: 600; } #aviso.erro { color: var(--erro); }
   [hidden] { display: none !important; }
   .botao:disabled { opacity: .65; cursor: default; } .robo { position: absolute; left: -9999px; }
@@ -91,85 +102,109 @@
   <p class="nota">Preço garantido para as 5 primeiras famílias. Preparo e reviso um material de cada vez. Se você desistir em até 7 dias depois da compra, devolvo o valor.</p>
 
   <h2 id="questionario">Questionário</h2>
-  <p>Leva uns 5 minutos. Deve ser preenchido por um adulto; vale a pena responder junto com o aluno. Os campos com * são necessários.</p>
+  <p>São 4 telas curtas, uns 3 minutos, e quase tudo é só tocar para marcar. Deve ser preenchido por um adulto. Só o que tem * é necessário; o resto, se você não souber, pode pular.</p>
 
   <form id="f" novalidate autocomplete="off">
-    <fieldset><legend>Quem é o aluno</legend>
-      <div class="campo"><label for="resp">Nome do adulto responsável *</label><input type="text" id="resp" data-r="Responsável" maxlength="80" required></div>
-      <div class="campo"><label for="email">Seu e-mail *</label><input type="email" id="email" data-r="E-mail" maxlength="100" autocapitalize="none" autocomplete="email" placeholder="nome@exemplo.com" required></div>
-      <div class="campo"><label for="contato">Seu WhatsApp ou Instagram *<span class="ajuda">WhatsApp com DDD ou o seu @. Assim tenho mais um jeito de falar com você.</span></label><input type="text" id="contato" data-r="WhatsApp ou Instagram" maxlength="100" required></div>
-      <div class="campo"><label for="nome">Nome completo do aluno *</label><input type="text" id="nome" data-r="Aluno" maxlength="80" required></div>
-      <div class="campo"><label for="apelido">Como ele(a) quer ser chamado(a) no material? *</label><input type="text" id="apelido" data-r="Nome no material" maxlength="30" required></div>
-      <div class="campo dupla">
-        <div><label for="idade">Idade *</label><input type="number" id="idade" data-r="Idade" min="5" max="99" inputmode="numeric" required></div>
-        <div><label for="ano">Ano escolar em 2026 *</label><select id="ano" data-r="Ano em 2026" required><option value="">Escolha</option><option>1º ano</option><option>2º ano</option><option>3º ano</option><option>4º ano</option><option>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option><option>Outro (vamos conversar)</option></select></div>
+    <div id="passos"><p class="etapa" id="etapa" aria-live="polite">Tela 1 de 4</p><div class="barra" aria-hidden="true"><i id="barra"></i></div></div>
+    <fieldset class="passo" tabindex="-1"><legend>O aluno</legend>
+      <div class="campo"><label for="apelido">Como ele(a) quer ser chamado(a) no material? *</label><input type="text" id="apelido" data-r="Nome no material" maxlength="30" placeholder="Primeiro nome ou apelido" required></div>
+      <div class="campo"><label for="ano">Ano escolar em 2026 *</label><select id="ano" data-r="Ano em 2026" required><option value="">Escolha</option><option>1º ano</option><option>2º ano</option><option>3º ano</option><option>4º ano</option><option>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option><option>Outro (vamos conversar)</option></select></div>
+      <div class="campo" role="radiogroup" aria-labelledby="r-foco" data-r="Foco" data-obrig><span class="rot" id="r-foco">O que você quer para estas férias? *</span>
+        <div class="marcas fixas tres">
+          <label class="m"><input type="radio" name="foco" value="Reforçar a base"><span>Reforçar a base</span></label>
+          <label class="m"><input type="radio" name="foco" value="Revisar o ano que terminou"><span>Revisar este ano</span></label>
+          <label class="m"><input type="radio" name="foco" value="Adiantar o próximo ano"><span>Adiantar o próximo</span></label>
+        </div>
       </div>
     </fieldset>
 
-    <fieldset><legend>O que precisa estudar</legend>
-      <div class="campo" role="radiogroup" aria-labelledby="r-foco" data-r="Foco" data-obrig><span class="rot" id="r-foco">Foco principal *</span>
-        <label class="op"><input type="radio" name="foco" value="Reforçar a base">Reforçar a base (operações, tabuada, frações)</label>
-        <label class="op"><input type="radio" name="foco" value="Revisar o ano que terminou">Revisar o ano que terminou</label>
-        <label class="op"><input type="radio" name="foco" value="Adiantar o próximo ano">Adiantar o próximo ano</label>
+    <fieldset class="passo" tabindex="-1" hidden><legend>A Matemática</legend>
+      <div class="campo"><span class="rot">Como ele(a) vai em cada conteúdo?<span class="ajuda">Marque só o que você souber. O que ficar em branco, eu descubro na Missão Zero.</span></span>
+        <div id="conteudos" data-r="Conteúdos"><p class="espera">Escolha o ano escolar na tela anterior, e os conteúdos aparecem aqui.</p></div>
       </div>
-      <div class="campo"><label for="trava">Em que conteúdos ele(a) trava?</label><input type="text" id="trava" data-r="Trava em" maxlength="200" placeholder="Ex.: divisão, frações, problemas com texto"></div>
-      <div class="campo"><label for="bem">E o que faz bem?</label><input type="text" id="bem" data-r="Faz bem" maxlength="200"></div>
+      <div class="campo"><label for="obs">Quer acrescentar alguma coisa?<span class="ajuda">Outro conteúdo, algo que ajuda ou que é melhor evitar. Não precisa informar diagnóstico.</span></label><textarea class="curta" id="obs" data-r="Observações" maxlength="400"></textarea></div>
     </fieldset>
 
-    <fieldset><legend>Do que ele(a) gosta</legend>
-      <div class="campo"><label for="gosta">Assuntos, brincadeiras, esportes, jogos, livros *<span class="ajuda">Quanto mais específico, melhor: em vez de "animais", "tubarões".</span></label><textarea id="gosta" data-r="Gosta de" maxlength="400" required></textarea></div>
-      <div class="campo"><label for="papel">Que papel ele(a) gostaria de ter nas missões?</label><input type="text" id="papel" data-r="Papel" maxlength="80" placeholder="Ex.: detetive, chef, cientista, capitã"></div>
-      <div class="campo"><label for="naogosta">Alguma coisa que é melhor evitar?</label><input type="text" id="naogosta" data-r="Evitar" maxlength="200"></div>
-      <p class="nota">O tema entra nas histórias e nos problemas. Não uso personagens nem marcas de desenhos, filmes ou jogos.</p>
+    <fieldset class="passo" tabindex="-1" hidden><legend>Do jeito dele(a)</legend>
+      <div class="campo" role="group" aria-labelledby="r-gosta" data-r="Gosta de" data-obrig data-ou="detalhe"><span class="rot" id="r-gosta">Do que ele(a) gosta? *<span class="ajuda">Marque quantos quiser.</span></span>
+        <div class="marcas">
+          <label class="m"><input type="checkbox" value="futebol"><span>Futebol</span></label>
+          <label class="m"><input type="checkbox" value="outros esportes"><span>Outros esportes</span></label>
+          <label class="m"><input type="checkbox" value="animais"><span>Animais</span></label>
+          <label class="m"><input type="checkbox" value="dinossauros"><span>Dinossauros</span></label>
+          <label class="m"><input type="checkbox" value="espaço"><span>Espaço</span></label>
+          <label class="m"><input type="checkbox" value="carros"><span>Carros</span></label>
+          <label class="m"><input type="checkbox" value="construir com blocos"><span>Construir</span></label>
+          <label class="m"><input type="checkbox" value="videogame"><span>Videogame</span></label>
+          <label class="m"><input type="checkbox" value="detetive e mistério"><span>Mistério</span></label>
+          <label class="m"><input type="checkbox" value="aventura"><span>Aventura</span></label>
+          <label class="m"><input type="checkbox" value="livros"><span>Livros</span></label>
+          <label class="m"><input type="checkbox" value="ciência e experimentos"><span>Ciência</span></label>
+          <label class="m"><input type="checkbox" value="cozinha"><span>Cozinha</span></label>
+          <label class="m"><input type="checkbox" value="música"><span>Música</span></label>
+          <label class="m"><input type="checkbox" value="dança"><span>Dança</span></label>
+          <label class="m"><input type="checkbox" value="desenho e arte"><span>Desenho</span></label>
+          <label class="m"><input type="checkbox" value="natureza"><span>Natureza</span></label>
+        </div>
+      </div>
+      <div class="campo"><label for="detalhe">Um detalhe ajuda muito</label><input type="text" id="detalhe" data-r="Detalhe do que gosta" maxlength="200" placeholder="Ex.: tubarões; joga de goleiro"></div>
+      <p class="nota">Não uso personagens nem marcas de desenhos, filmes ou jogos.</p>
+      <div class="campo" role="group" aria-labelledby="r-quer" data-r="Quer no material" data-vazio="nada marcado"><span class="rot" id="r-quer">O que você quer no material?<span class="ajuda">Opcional. Marque quantos quiser.</span></span>
+        <div class="marcas">
+          <label class="m"><input type="checkbox" value="pontos e níveis, como num jogo"><span>Pontos e níveis</span></label>
+          <label class="m"><input type="checkbox" value="histórias"><span>Histórias</span></label>
+          <label class="m"><input type="checkbox" value="desafios e enigmas"><span>Desafios</span></label>
+          <label class="m"><input type="checkbox" value="figuras e desenhos"><span>Figuras</span></label>
+          <label class="m"><input type="checkbox" value="mão na massa (montar, medir, cozinhar)"><span>Mão na massa</span></label>
+          <label class="m"><input type="checkbox" value="textos curtos"><span>Textos curtos</span></label>
+          <label class="m"><input type="checkbox" value="letra maior"><span>Letra maior</span></label>
+          <label class="m"><input type="checkbox" value="menos questões por página"><span>Menos questões por página</span></label>
+          <label class="m"><input type="checkbox" value="atividades no celular ou computador"><span>Usar o celular</span></label>
+          <label class="m"><input type="checkbox" value="elementos da fé cristã"><span>Fé cristã</span></label>
+        </div>
+      </div>
+      <div class="campo" role="radiogroup" aria-labelledby="r-ing" data-r="Idioma" data-obrig><span class="rot" id="r-ing">Quer missões em inglês? *</span>
+        <div class="marcas fixas tres">
+          <label class="m"><input type="radio" name="idioma" value="Só português"><span>Não</span></label>
+          <label class="m"><input type="radio" name="idioma" value="Algumas, com tradução"><span>Algumas, com tradução</span></label>
+          <label class="m"><input type="radio" name="idioma" value="Metade, com pouca tradução"><span>Metade, com pouca tradução</span></label>
+        </div>
+      </div>
+      <div class="campo" role="radiogroup" aria-labelledby="r-tempo" data-r="Tempo por dia" data-obrig><span class="rot" id="r-tempo">Tempo de estudo por dia *</span>
+        <div class="marcas fixas quatro">
+          <label class="m"><input type="radio" name="tempo" value="30 minutos"><span>30 min</span></label>
+          <label class="m"><input type="radio" name="tempo" value="45 minutos"><span>45 min</span></label>
+          <label class="m"><input type="radio" name="tempo" value="1 hora"><span>1 h</span></label>
+          <label class="m"><input type="radio" name="tempo" value="1 hora e meia"><span>1 h 30</span></label>
+        </div>
+      </div>
     </fieldset>
 
-    <fieldset><legend>Como deve ser o material</legend>
-      <div class="campo" role="radiogroup" aria-labelledby="r-jogo" data-r="Pontos e níveis" data-obrig><span class="rot" id="r-jogo">Com pontos e níveis, como num jogo? *</span>
-        <label class="op"><input type="radio" name="jogo" value="Sim">Sim</label>
-        <label class="op"><input type="radio" name="jogo" value="Não">Não, prefiro simples</label>
-      </div>
-      <div class="campo" role="radiogroup" aria-labelledby="r-ing" data-r="Idioma" data-obrig><span class="rot" id="r-ing">Em que idioma? *</span>
-        <label class="op"><input type="radio" name="idioma" value="Só português">Só em português</label>
-        <label class="op"><input type="radio" name="idioma" value="Algumas missões em inglês, com tradução">Algumas missões em inglês, com tradução ao lado</label>
-        <label class="op"><input type="radio" name="idioma" value="Metade em inglês, pouca tradução">Metade em inglês, com pouca tradução</label>
-      </div>
-      <div class="campo" role="group" aria-labelledby="r-apr" data-r="Aprende melhor com"><span class="rot" id="r-apr">Ele(a) aprende melhor com</span>
-        <label class="op"><input type="checkbox" value="figuras">Figuras e desenhos</label>
-        <label class="op"><input type="checkbox" value="textos curtos">Textos curtos e diretos</label>
-        <label class="op"><input type="checkbox" value="histórias">Histórias</label>
-        <label class="op"><input type="checkbox" value="desafios">Desafios e enigmas</label>
-        <label class="op"><input type="checkbox" value="mão na massa">Mão na massa (montar, medir, cozinhar)</label>
-      </div>
-      <div class="campo"><label for="ajuste">Algum ajuste ajuda?<span class="ajuda">Ex.: letra maior, menos questões por página, mais espaço. Não precisa informar diagnóstico.</span></label><input type="text" id="ajuste" data-r="Ajustes" maxlength="200"></div>
-      <div class="campo"><label for="tempo">Tempo de estudo por dia *</label><select id="tempo" data-r="Tempo por dia" required><option value="">Escolha</option><option>30 minutos</option><option>45 minutos</option><option>1 hora</option><option>1 hora e meia</option></select></div>
-      <div class="campo" role="radiogroup" aria-labelledby="r-tela" data-r="Celular ou computador"><span class="rot" id="r-tela">Pode usar celular ou computador em algumas atividades?</span>
-        <label class="op"><input type="radio" name="tela" value="Sim">Sim</label>
-        <label class="op"><input type="radio" name="tela" value="Só papel">Não, só papel</label>
-      </div>
-      <div class="campo" role="radiogroup" aria-labelledby="r-fe" data-r="Elementos da fé cristã"><span class="rot" id="r-fe">Quer elementos da fé cristã no material?<span class="ajuda">Opcional. Pode deixar em branco.</span></span>
-        <label class="op"><input type="radio" name="fe" value="Sim">Sim</label>
-        <label class="op"><input type="radio" name="fe" value="Não">Não</label>
-      </div>
-    </fieldset>
-
-    <fieldset><legend>Pedido</legend>
+    <fieldset class="passo" tabindex="-1" hidden><legend>Pedido e contato</legend>
       <div class="campo" role="radiogroup" aria-labelledby="r-pac" data-r="Pacote" data-obrig><span class="rot" id="r-pac">Quantos dias de material? *</span>
-        <label class="op"><input type="radio" name="pacote" value="5 dias (R$ 29,90)">5 dias · R$ 29,90</label>
-        <label class="op"><input type="radio" name="pacote" value="10 dias (R$ 49,90)">10 dias · R$ 49,90</label>
-        <label class="op"><input type="radio" name="pacote" value="20 dias (R$ 79,90)">20 dias · R$ 79,90</label>
+        <div class="marcas fixas tres">
+          <label class="m"><input type="radio" name="pacote" value="5 dias (R$ 29,90)"><span>5 dias
+R$ 29,90</span></label>
+          <label class="m"><input type="radio" name="pacote" value="10 dias (R$ 49,90)"><span>10 dias
+R$ 49,90</span></label>
+          <label class="m"><input type="radio" name="pacote" value="20 dias (R$ 79,90)"><span>20 dias
+R$ 79,90</span></label>
+        </div>
       </div>
-      <div class="campo"><label for="inicio">Quando gostaria de começar?</label><input type="text" id="inicio" data-r="Começar em" maxlength="60" placeholder="Ex.: na primeira semana de janeiro"></div>
-      <div class="campo"><label for="obs">Algo mais que eu deva saber?</label><textarea id="obs" data-r="Observações" maxlength="400"></textarea></div>
-    </fieldset>
+      <div class="campo"><label for="resp">Seu nome (adulto responsável) *</label><input type="text" id="resp" data-r="Responsável" maxlength="80" autocomplete="name" required></div>
+      <div class="campo"><label for="contato">Seu WhatsApp com DDD ou Instagram *</label><input type="text" id="contato" data-r="WhatsApp ou Instagram" maxlength="100" autocomplete="tel" required></div>
+      <div class="campo"><label for="email">Seu e-mail *</label><input type="email" id="email" data-r="E-mail" maxlength="100" autocapitalize="none" autocomplete="email" placeholder="nome@exemplo.com" required></div>
 
     <div class="privacidade">
       <p><strong>Sobre os dados do aluno.</strong> Este site não guarda as respostas: elas passam pela minha conta Google e chegam ao meu e-mail. Uso só para preparar e entregar este material, não repasso para divulgação e apago em até 30 dias depois da última entrega, ou antes, se você pedir.</p>
-      <p>Preparo o material com apoio de ferramentas de inteligência artificial e reviso cada página. Nelas entram o nome escolhido para o material, o ano, as preferências e o resultado da Missão Zero, nunca o nome completo.</p>
+      <p>Preparo o material com apoio de ferramentas de inteligência artificial e reviso cada página. Nelas entram o nome escolhido para o material, o ano, os conteúdos marcados, as preferências e o resultado da Missão Zero, nunca o nome completo.</p>
     </div>
-    <div class="campo" id="c-ok"><label class="op"><input type="checkbox" id="ok"><span>Sou o pai, a mãe ou o responsável legal pelo aluno (ou o próprio aluno, maior de idade) e <strong>autorizo o uso destes dados</strong> para preparar o material, como explicado acima. *</span></label></div>
+      <div class="campo" id="c-ok"><label class="op"><input type="checkbox" id="ok"><span>Sou o pai, a mãe ou o responsável legal pelo aluno (ou o próprio aluno, maior de idade) e <strong>autorizo o uso destes dados</strong> para preparar o material, como explicado acima. *</span></label></div>
+    </fieldset>
 
     <div class="robo" aria-hidden="true"><label>Não preencha<input type="text" id="site" tabindex="-1" autocomplete="off"></label></div>
-    <button class="botao" type="submit" id="enviar">Enviar o questionário</button>
+    <button class="botao" type="submit" id="enviar">Continuar</button>
+    <button class="botao claro" type="button" id="voltar" hidden>Voltar</button>
     <button class="botao claro" type="button" id="copiar" hidden>Copiar as respostas</button>
     <p id="aviso" role="status" aria-live="polite"></p>
   </form>
@@ -184,26 +219,96 @@
   var f = document.getElementById('f'), aviso = document.getElementById('aviso');
   function dizer(t, erro) { aviso.textContent = t; aviso.className = erro ? 'erro' : ''; }
 
-  // Monta o texto na ordem da página; devolve null se faltar algo.
-  function montar() {
+  // Conteúdos por ano (BNCC, Missão Zero e e-books JCaurio). Para mudar a lista, é só mexer aqui.
+  var CONTEUDOS = {
+    '1º ano': ['Contar e escrever números até 100', 'Comparar números (maior e menor)', 'Somar', 'Subtrair (tirar)', 'Problemas com historinha', 'Sequências e padrões', 'Formas geométricas', 'Dias, meses e calendário', 'Dinheiro (moedas e notas)'],
+    '2º ano': ['Números até 1.000', 'Somar', 'Subtrair', 'Começo da multiplicação (2, 3, 4 e 5)', 'Dobro, triplo e metade', 'Repartir em partes iguais', 'Problemas com historinha', 'Horas e calendário', 'Dinheiro (moedas e notas)', 'Formas geométricas e medidas'],
+    '3º ano': ['Ler e escrever números até 9.999', 'Somar e subtrair', 'Tabuada e multiplicação', 'Divisão', 'Metade, terço e quarto', 'Problemas com texto', 'Horas', 'Dinheiro e troco', 'Medidas (metro, quilo, litro)', 'Figuras e sólidos geométricos'],
+    '4º ano': ['Ler e escrever números grandes', 'Somar e subtrair', 'Tabuada', 'Multiplicação com números maiores', 'Divisão', 'Frações', 'Números com vírgula e dinheiro', 'Problemas com texto', 'Medidas e horas', 'Figuras, perímetro e área'],
+    '5º ano': ['Somar e subtrair', 'Tabuada e multiplicação', 'Divisão', 'Frações', 'Números com vírgula', 'Porcentagem', 'Problemas com texto', 'Medidas (comprimento, massa, tempo)', 'Figuras, perímetro, área e volume', 'Gráficos e tabelas'],
+    '6º ano': ['Tabuada e multiplicação', 'Divisão', 'Expressões numéricas e potências', 'Múltiplos, divisores, MMC e MDC', 'Frações', 'Números com vírgula', 'Porcentagem', 'Problemas com texto', 'Figuras e ângulos', 'Medidas, perímetro e área'],
+    '7º ano': ['Tabuada e divisão', 'Frações e números com vírgula', 'Números negativos', 'Equações do 1º grau (achar o x)', 'Razão, proporção e regra de três', 'Porcentagem', 'Problemas com texto', 'Ângulos, triângulos e polígonos', 'Área e volume', 'Média, gráficos e probabilidade'],
+    '8º ano': ['Operações básicas e frações', 'Números negativos e regra de sinais', 'Potências e raízes', 'Regra de três e porcentagem', 'Expressões com letras', 'Equações do 1º grau e sistemas', 'Problemas com texto', 'Ângulos, triângulos e polígonos', 'Área e volume', 'Média, gráficos e probabilidade'],
+    '9º ano': ['Operações básicas e frações', 'Números negativos e regra de sinais', 'Potências e raízes', 'Regra de três e porcentagem', 'Equações do 1º grau e sistemas', 'Produtos notáveis e fatoração', 'Equação do 2º grau', 'Funções e gráficos', 'Semelhança e Teorema de Pitágoras', 'Área e volume', 'Problemas com texto'],
+    'Outro (vamos conversar)': ['Tabuada e multiplicação', 'Divisão', 'Frações', 'Números com vírgula', 'Números negativos', 'Porcentagem e regra de três', 'Equações', 'Problemas com texto']
+  };
+  var NIVEIS = [['Dificuldade', 'd'], ['Neutro', 'n'], ['Facilidade', 'f']], marcado = {};
+  var ano = document.getElementById('ano'), conteudos = document.getElementById('conteudos');
+  function novo(tag, classe, texto) { var e = document.createElement(tag); e.className = classe; if (texto) e.textContent = texto; return e; }
+  function mostrarConteudos() {
+    var lista = CONTEUDOS[ano.value];
+    conteudos.textContent = '';
+    if (!lista) { conteudos.appendChild(novo('p', 'espera', 'Escolha o ano escolar na tela anterior, e os conteúdos aparecem aqui.')); return; }
+    lista.forEach(function (c, i) {
+      var linha = novo('div', 'conteudo'), opcoes = novo('div', 'marcas fixas tres');
+      linha.setAttribute('role', 'radiogroup'); linha.setAttribute('aria-label', c);
+      linha.appendChild(novo('b', '', c));
+      NIVEIS.forEach(function (n) {
+        var l = novo('label', 'm'), r = novo('input', n[1]);
+        r.type = 'radio'; r.name = 'c' + i; r.value = n[0]; r.checked = marcado[c] === n[0];
+        r.addEventListener('change', function () { marcado[c] = n[0]; });
+        l.appendChild(r); l.appendChild(novo('span', '', n[0])); opcoes.appendChild(l);
+      });
+      linha.appendChild(opcoes); conteudos.appendChild(linha);
+    });
+  }
+  ano.addEventListener('change', mostrarConteudos);
+  mostrarConteudos();   // ao voltar para a página, o navegador pode trazer o ano já escolhido
+
+  // Uma linha por nível, com os conteúdos separados por ponto e vírgula.
+  function linhasConteudos() {
+    var lista = CONTEUDOS[ano.value] || [];
+    return NIVEIS.map(function (n) { return n[0]; }).concat('Em branco').map(function (n) {
+      var t = lista.filter(function (c) { return (marcado[c] || 'Em branco') === n; });
+      return t.length ? n + ': ' + t.join('; ') : '';
+    }).filter(Boolean);
+  }
+
+  // Quatro telas: só uma aparece por vez. O botão de voltar do celular também volta de tela.
+  var passos = f.querySelectorAll('.passo'), tela = 0, fim = passos.length - 1;
+  var enviar = document.getElementById('enviar'), copiar = document.getElementById('copiar'), voltar = document.getElementById('voltar');
+  function mostrar(n) {
+    tela = n; dizer(''); copiar.hidden = true;
+    passos.forEach(function (p, i) { p.hidden = i !== n; });
+    document.getElementById('etapa').textContent = 'Tela ' + (n + 1) + ' de ' + passos.length;
+    document.getElementById('barra').style.width = 100 * (n + 1) / passos.length + '%';
+    enviar.textContent = n < fim ? 'Continuar' : 'Enviar o questionário'; voltar.hidden = !n;
+    passos[n].focus({ preventScroll: true }); document.getElementById('passos').scrollIntoView({ block: 'start' });
+  }
+  voltar.addEventListener('click', function () { if (!enviar.disabled) { mostrar(tela - 1); history.replaceState({ tela: tela }, ''); } });
+  window.addEventListener('popstate', function (e) { if (!enviar.disabled && e.state && e.state.tela !== undefined) mostrar(e.state.tela); });
+  history.replaceState({ tela: 0 }, '');
+  f.addEventListener('input', function (e) { var c = e.target.closest('.invalido'); if (c) c.classList.remove('invalido'); if (aviso.className) dizer(''); });
+
+  // A pergunta como aparece na tela, sem o asterisco.
+  function pergunta(c) { return (f.querySelector('label[for="' + c.id + '"]') || c.querySelector('.rot')).firstChild.textContent.replace(/\s*\*\s*$/, ''); }
+
+  // Monta o texto na ordem da página; devolve null se faltar algo. Com "ate", confere só até essa tela.
+  function montar(ate) {
     var linhas = ['Missão Férias · questionário', ''], falta = null;
     f.querySelectorAll('.invalido').forEach(function (e) { e.classList.remove('invalido'); });
     f.querySelectorAll('[data-r]').forEach(function (c) {
-      var valor, vazio;
+      if (Array.prototype.indexOf.call(passos, c.closest('.passo')) > ate) return;
+      var valor, vazio, ou;
+      if (c === conteudos) { linhas = linhas.concat(linhasConteudos()); return; }
       if (c.matches('input,select,textarea')) {
         valor = c.value.trim().replace(/\s+/g, ' ');
         vazio = c.required && (!valor || !c.checkValidity());
       } else {
         valor = Array.prototype.map.call(c.querySelectorAll('input:checked'), function (i) { return i.value; }).join(', ');
-        vazio = c.hasAttribute('data-obrig') && !valor;
+        ou = c.hasAttribute('data-ou') && document.getElementById(c.getAttribute('data-ou')).value.trim();
+        vazio = c.hasAttribute('data-obrig') && !valor && !ou;
+        if (!valor && !vazio) valor = c.getAttribute('data-vazio') || '';
       }
       if (vazio) { (c.parentElement.closest('.campo') && c.matches('input,select,textarea') ? c.parentElement : c).classList.add('invalido'); falta = falta || c; }
       if (valor) linhas.push(c.getAttribute('data-r') + ': ' + valor);
     });
     var ok = document.getElementById('ok');
-    if (!falta && !ok.checked) { falta = ok; }
+    if (!falta && ate === fim && !ok.checked) { falta = ok; }
     if (falta) {
-      dizer(falta === ok ? 'Falta marcar a autorização do responsável.' : falta.id === 'email' && falta.value.trim() ? 'Confira o e-mail: parece que falta alguma parte.' : 'Falta responder: ' + falta.getAttribute('data-r') + '.', true);
+      var onde = Array.prototype.indexOf.call(passos, falta.closest('.passo'));
+      if (onde !== tela) mostrar(onde);
+      dizer(falta === ok ? 'Falta marcar a autorização do responsável.' : falta.id === 'email' && falta.value.trim() ? 'Confira o e-mail: parece que falta alguma parte.' : 'Falta responder: ' + pergunta(falta), true);
       var alvo = falta.matches('input,select,textarea') ? falta : falta.querySelector('input');
       alvo.focus({ preventScroll: true }); alvo.scrollIntoView({ block: 'center' });
       return null;
@@ -214,12 +319,12 @@
 
   // Endereço do programa que recebe o questionário na conta Google (formulario_google/Codigo.gs).
   var ENVIO = 'https://script.google.com/macros/s/AKfycbyyhS3HIDR1aggX9NeTiBXGiA82MWsozFR-uilCmBi9dBGIxsIb9C8TzU--ahAyAfbz/exec';
-  var enviar = document.getElementById('enviar'), copiar = document.getElementById('copiar');
   function valor(id) { return document.getElementById(id).value.trim(); }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (enviar.disabled) return;
-    var t = montar(); if (!t) return;
+    var t = montar(tela); if (!t) return;
+    if (tela < fim) { mostrar(tela + 1); history.pushState({ tela: tela }, ''); return; }
     enviar.disabled = true; enviar.textContent = 'Enviando...'; dizer('Enviando. Leva alguns segundos.');
     var corte = new AbortController(), relogio = setTimeout(function () { corte.abort(); }, 30000);
     // Sem cabeçalho próprio: assim o navegador manda direto, sem a consulta prévia que o Google não responde.
@@ -227,7 +332,7 @@
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (!r.ok) throw new Error(r.motivo);
-        enviar.textContent = 'Enviado'; copiar.hidden = true;
+        enviar.textContent = 'Enviado'; copiar.hidden = true; voltar.hidden = true;
         dizer('Pronto! Suas respostas chegaram. Eu respondo no e-mail ou no contato que você deixou.');
       })
       .catch(function () {
@@ -237,7 +342,7 @@
       .then(function () { clearTimeout(relogio); aviso.scrollIntoView({ block: 'center' }); });
   });
   copiar.addEventListener('click', function () {
-    var t = montar(); if (!t) return;
+    var t = montar(fim); if (!t) return;
     function falhou() { dizer('Não consegui copiar neste navegador. Me chame no direct de @juniorcaurio.', true); }
     if (!navigator.clipboard) { falhou(); return; }
     navigator.clipboard.writeText(t).then(function () { dizer('Copiado. Agora cole no direct de @juniorcaurio.'); }, falhou);
